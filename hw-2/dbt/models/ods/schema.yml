@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: weather_daily
+    description: Очищенная дневная погода, ключ (city, date)
+    columns:
+      - name: city
+        data_tests:
+          - not_null
+      - name: date
+        data_tests:
+          - not_null
+      - name: row_hash
+        data_tests:
+          - not_null
+
+  - name: dim_city
+    description: SCD2-история городов, одна строка = версия атрибутов города
+    columns:
+      - name: version_id
+        data_tests:
+          - unique
+          - not_null
+      - name: city
+        data_tests:
+          - not_null

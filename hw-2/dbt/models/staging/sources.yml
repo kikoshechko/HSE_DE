@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: stg
+    schema: stg
+    tables:
+      - name: weather_raw
+        description: Сырые ответы Open-Meteo, одна строка = город x месяц

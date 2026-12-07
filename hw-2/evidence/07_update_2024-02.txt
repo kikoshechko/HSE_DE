@@ -1,0 +1,242 @@
+Запуск: 07_update_2024-02
+conf: {"batch_month": "2024-02"}
+run_id: 07_update_2024-02
+статус DAG run: success
+
+Статусы задач:
+dbt_test_stg           success
+dbt_run_stg            success
+get_batch_id           success
+extract_to_stg         success
+dbt_snapshot_cities    success
+dbt_build_dim_city     success
+dbt_run_ods            success
+dbt_test_ods           success
+log_ods                success
+dbt_seed               success
+
+----- лог задачи extract_to_stg
+19:02:57 ::group::Pre Execute
+19:02:57 Worker startup parse complete
+19:02:57 ::endgroup::
+19:02:57 Moscow 2024-02: получено 29 дней
+19:02:58 Saint Petersburg 2024-02: получено 29 дней
+19:02:58 Kazan 2024-02: получено 29 дней
+19:02:58 Novosibirsk 2024-02: получено 29 дней
+19:02:59 Yekaterinburg 2024-02: получено 29 дней
+19:02:59 В stg.weather_raw записано 5 строк за 2024-02
+19:02:59 Done. Returned value was: None
+19:02:59 ::group::Post Execute
+19:02:59 ::endgroup::
+----- лог задачи dbt_test_stg
+19:03:04 ::group::Pre Execute
+19:03:04 Worker startup parse complete
+19:03:04 ::endgroup::
+19:03:05 19:03:05  Running with dbt=1.12.8
+19:03:05 19:03:05  Registered adapter: postgres=1.11.0
+19:03:05 19:03:05  Found 3 models, 18 data tests, 1 snapshot, 1 seed, 1 source, 481 macros
+19:03:05 19:03:05
+19:03:05 19:03:05  Concurrency: 2 threads (target='dev')
+19:03:06 19:03:05
+19:03:06 19:03:06  1 of 9 START test not_null_stg_weather_daily_city .............................. [RUN]
+19:03:06 19:03:06  2 of 9 START test not_null_stg_weather_daily_date .............................. [RUN]
+19:03:06 19:03:06  1 of 9 PASS not_null_stg_weather_daily_city .................................... [PASS in 0.05s]
+19:03:06 19:03:06  3 of 9 START test not_null_stg_weather_daily_temp_max .......................... [RUN]
+19:03:06 19:03:06  2 of 9 PASS not_null_stg_weather_daily_date .................................... [PASS in 0.05s]
+19:03:06 19:03:06  4 of 9 START test not_null_stg_weather_daily_temp_min .......................... [RUN]
+19:03:06 19:03:06  3 of 9 PASS not_null_stg_weather_daily_temp_max ................................ [PASS in 0.03s]
+19:03:06 19:03:06  5 of 9 START test relationships_stg_weather_daily_city__city__ref_cities_ ...... [RUN]
+19:03:06 19:03:06  4 of 9 PASS not_null_stg_weather_daily_temp_min ................................ [PASS in 0.03s]
+19:03:06 19:03:06  6 of 9 START test stg_extreme_wind ............................................. [RUN]
+19:03:06 19:03:06  5 of 9 PASS relationships_stg_weather_daily_city__city__ref_cities_ ............ [PASS in 0.03s]
+19:03:06 19:03:06  7 of 9 START test stg_key_unique ............................................... [RUN]
+19:03:06 19:03:06  6 of 9 PASS stg_extreme_wind ................................................... [PASS in 0.02s]
+19:03:06 19:03:06  8 of 9 START test stg_temp_min_le_max .......................................... [RUN]
+19:03:06 19:03:06  7 of 9 PASS stg_key_unique ..................................................... [PASS in 0.02s]
+19:03:06 19:03:06  9 of 9 START test stg_values_in_range .......................................... [RUN]
+19:03:06 19:03:06  8 of 9 PASS stg_temp_min_le_max ................................................ [PASS in 0.02s]
+19:03:06 19:03:06  9 of 9 PASS stg_values_in_range ................................................ [PASS in 0.02s]
+19:03:06 19:03:06
+19:03:06 19:03:06  Finished running 9 data tests in 0 hours 0 minutes and 0.24 seconds (0.24s).
+19:03:06 19:03:06
+19:03:06 19:03:06  Completed successfully
+19:03:06 19:03:06
+19:03:06 19:03:06  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+19:03:07 ::group::Post Execute
+19:03:07 ::endgroup::
+----- лог задачи dbt_run_ods
+19:03:08 ::group::Pre Execute
+19:03:08 Worker startup parse complete
+19:03:08 ::endgroup::
+19:03:09 19:03:09  Running with dbt=1.12.8
+19:03:09 19:03:09  Registered adapter: postgres=1.11.0
+19:03:09 19:03:09  Unable to do partial parsing because config vars, config profile, or config target have changed
+19:03:11 19:03:11  Found 3 models, 18 data tests, 1 seed, 1 snapshot, 1 source, 481 macros
+19:03:11 19:03:11
+19:03:11 19:03:11  Concurrency: 2 threads (target='dev')
+19:03:11 19:03:11
+19:03:11 19:03:11  1 of 1 START sql incremental model ods.weather_daily ........................... [RUN]
+19:03:11 19:03:11  1 of 1 OK created sql incremental model ods.weather_daily ...................... [INSERT 0 1 in 0.12s]
+19:03:11 19:03:11
+19:03:11 19:03:11  Finished running 1 incremental model in 0 hours 0 minutes and 0.21 seconds (0.21s).
+19:03:11 19:03:11
+19:03:11 19:03:11  Completed successfully
+19:03:11 19:03:11
+19:03:11 19:03:11  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+19:03:12 ::group::Post Execute
+19:03:12 ::endgroup::
+----- лог задачи dbt_test_ods
+19:03:13 ::group::Pre Execute
+19:03:13 Worker startup parse complete
+19:03:13 ::endgroup::
+19:03:14 19:03:14  Running with dbt=1.12.8
+19:03:15 19:03:15  Registered adapter: postgres=1.11.0
+19:03:15 19:03:15  Unable to do partial parsing because config vars, config profile, or config target have changed
+19:03:16 19:03:16  Found 3 models, 18 data tests, 1 seed, 1 snapshot, 1 source, 481 macros
+19:03:16 19:03:16
+19:03:16 19:03:16  Concurrency: 2 threads (target='dev')
+19:03:16 19:03:16
+19:03:16 19:03:16  1 of 4 START test not_null_weather_daily_city .................................. [RUN]
+19:03:16 19:03:16  2 of 4 START test not_null_weather_daily_date .................................. [RUN]
+19:03:16 19:03:16  1 of 4 PASS not_null_weather_daily_city ........................................ [PASS in 0.06s]
+19:03:16 19:03:16  3 of 4 START test not_null_weather_daily_row_hash .............................. [RUN]
+19:03:16 19:03:16  2 of 4 PASS not_null_weather_daily_date ........................................ [PASS in 0.06s]
+19:03:16 19:03:16  4 of 4 START test ods_key_unique ............................................... [RUN]
+19:03:16 19:03:16  3 of 4 PASS not_null_weather_daily_row_hash .................................... [PASS in 0.02s]
+19:03:16 19:03:16  4 of 4 PASS ods_key_unique ..................................................... [PASS in 0.02s]
+19:03:16 19:03:16
+19:03:16 19:03:16  Finished running 4 data tests in 0 hours 0 minutes and 0.17 seconds (0.17s).
+19:03:16 19:03:16
+19:03:16 19:03:16  Completed successfully
+19:03:16 19:03:16
+19:03:16 19:03:16  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4
+19:03:18 ::group::Post Execute
+19:03:18 ::endgroup::
+----- лог задачи log_ods
+19:03:19 ::group::Pre Execute
+19:03:19 Worker startup parse complete
+19:03:19 ::endgroup::
+19:03:19 Running statement: 
+            SELECT count(*), count(*) FILTER (WHERE updated_at >= %s)
+            FROM ods.weather_daily WHERE batch_id = %s
+            , parameters: (datetime.datetime(2026, 12, 7, 19, 2, 56, 129857, tzinfo=datetime.timezone.utc), '2024-02')
+19:03:19 Rows affected: 1
+19:03:19 Running statement: INSERT INTO meta.load_log (batch_id, run_id, stage, rows_count) VALUES (%s, %s, 'ods', %s), parameters: ('2024-02', '07_update_2024-02', 1)
+19:03:19 Rows affected: 1
+19:03:19 ODS, пакет 2024-02: строк в пакете 145, вставлено/обновлено в этом запуске 1
+19:03:19 Done. Returned value was: None
+19:03:19 ::group::Post Execute
+19:03:19 ::endgroup::
+----- лог задачи dbt_snapshot_cities
+19:03:00 ::group::Pre Execute
+19:03:00 Worker startup parse complete
+19:03:00 ::endgroup::
+19:03:01 19:03:01  Running with dbt=1.12.8
+19:03:01 19:03:01  Registered adapter: postgres=1.11.0
+19:03:01 19:03:01  Found 3 models, 18 data tests, 1 snapshot, 1 seed, 1 source, 481 macros
+19:03:01 19:03:01
+19:03:01 19:03:01  Concurrency: 2 threads (target='dev')
+19:03:01 19:03:01
+19:03:02 19:03:02  1 of 1 START snapshot snapshots.cities_history ................................. [RUN]
+19:03:02 19:03:02  1 of 1 OK snapshotted snapshots.cities_history ................................. [INSERT 0 1 in 0.21s]
+19:03:02 19:03:02
+19:03:02 19:03:02  Finished running 1 snapshot in 0 hours 0 minutes and 0.32 seconds (0.32s).
+19:03:02 19:03:02
+19:03:02 19:03:02  Completed successfully
+19:03:02 19:03:02
+19:03:02 19:03:02  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+19:03:03 ::group::Post Execute
+19:03:03 ::endgroup::
+----- лог задачи dbt_build_dim_city
+19:03:04 ::group::Pre Execute
+19:03:04 Worker startup parse complete
+19:03:04 ::endgroup::
+19:03:05 19:03:05  Running with dbt=1.12.8
+19:03:05 19:03:05  Registered adapter: postgres=1.11.0
+19:03:06 19:03:06  Found 3 models, 18 data tests, 1 snapshot, 1 seed, 1 source, 481 macros
+19:03:06 19:03:06
+19:03:06 19:03:06  Concurrency: 2 threads (target='dev')
+19:03:06 19:03:06
+19:03:06 19:03:06  1 of 6 START sql view model ods.dim_city ....................................... [RUN]
+19:03:06 19:03:06  1 of 6 OK created sql view model ods.dim_city .................................. [CREATE VIEW in 0.07s]
+19:03:06 19:03:06  2 of 6 START test dim_city_no_overlap .......................................... [RUN]
+19:03:06 19:03:06  3 of 6 START test dim_city_one_current ......................................... [RUN]
+19:03:06 19:03:06  2 of 6 PASS dim_city_no_overlap ................................................ [PASS in 0.05s]
+19:03:06 19:03:06  4 of 6 START test not_null_dim_city_city ....................................... [RUN]
+19:03:06 19:03:06  3 of 6 PASS dim_city_one_current ............................................... [PASS in 0.05s]
+19:03:06 19:03:06  5 of 6 START test not_null_dim_city_version_id ................................. [RUN]
+19:03:06 19:03:06  4 of 6 PASS not_null_dim_city_city ............................................. [PASS in 0.03s]
+19:03:06 19:03:06  6 of 6 START test unique_dim_city_version_id ................................... [RUN]
+19:03:06 19:03:06  5 of 6 PASS not_null_dim_city_version_id ....................................... [PASS in 0.04s]
+19:03:06 19:03:06  6 of 6 PASS unique_dim_city_version_id ......................................... [PASS in 0.02s]
+19:03:06 19:03:06
+19:03:06 19:03:06  Finished running 5 data tests, 1 view model in 0 hours 0 minutes and 0.26 seconds (0.26s).
+19:03:06 19:03:06
+19:03:06 19:03:06  Completed successfully
+19:03:06 19:03:06
+19:03:06 19:03:06  Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6
+19:03:07 ::group::Post Execute
+19:03:07 ::endgroup::
+
+===== Состояние хранилища после запуска
+== STG: пакеты в stg.weather_raw
+ batch_id | cities | days_total 
+----------+--------+------------
+ 2024-01  |      5 |        155
+ 2024-02  |      5 |        145
+ 2024-03  |      5 |        155
+(3 rows)
+
+== ODS: строки по пакетам и уникальность ключа (city, date)
+ batch_id | rows | unique_keys 
+----------+------+-------------
+ 2024-01  |  155 |         155
+ 2024-02  |  145 |         145
+ 2024-03  |  155 |         155
+(3 rows)
+
+ ods_total | ods_unique_keys | duplicates 
+-----------+-----------------+------------
+       455 |             455 |          0
+(1 row)
+
+== ODS: пример строк
+ city  |    date    | temp_max | temp_min | precipitation | wind_speed_max | batch_id |        first_loaded_at        |          updated_at           
+-------+------------+----------+----------+---------------+----------------+----------+-------------------------------+-------------------------------
+ Kazan | 2024-01-01 |     -8.1 |    -27.4 |           1.9 |           30.4 | 2024-01  | 2026-12-07 18:59:35.754879+00 | 2026-12-07 18:59:35.754879+00
+ Kazan | 2024-01-02 |    -24.5 |    -30.3 |           0.0 |           21.2 | 2024-01  | 2026-12-07 18:59:35.754879+00 | 2026-12-07 18:59:35.754879+00
+ Kazan | 2024-01-03 |    -16.3 |    -24.5 |           2.7 |           28.9 | 2024-01  | 2026-12-07 18:59:35.754879+00 | 2026-12-07 18:59:35.754879+00
+ Kazan | 2024-01-04 |    -16.7 |    -19.3 |           1.6 |           22.9 | 2024-01  | 2026-12-07 18:59:35.754879+00 | 2026-12-07 18:59:35.754879+00
+ Kazan | 2024-01-05 |    -17.2 |    -20.7 |           0.0 |           12.6 | 2024-01  | 2026-12-07 18:59:35.754879+00 | 2026-12-07 18:59:35.754879+00
+(5 rows)
+
+== META: журнал загрузок
+ id | batch_id | stage | rows_count |         run_id          |           logged_at           
+----+----------+-------+------------+-------------------------+-------------------------------
+  1 | 2024-01  | stg   |          5 | 01_batch_2024-01        | 2026-12-07 18:59:21.239871+00
+  2 | 2024-01  | ods   |        155 | 01_batch_2024-01        | 2026-12-07 18:59:43.565777+00
+  3 | 2024-02  | stg   |          5 | 02_batch_2024-02        | 2026-12-07 18:59:58.078533+00
+  4 | 2024-02  | ods   |        145 | 02_batch_2024-02        | 2026-12-07 19:00:17.222598+00
+  5 | 2024-02  | stg   |          5 | 03_repeat_2024-02       | 2026-12-07 19:00:27.223603+00
+  6 | 2024-02  | ods   |          0 | 03_repeat_2024-02       | 2026-12-07 19:00:49.598446+00
+  7 | 2024-03  | stg   |          5 | 04_quality_fail_2024-03 | 2026-12-07 19:01:35.32041+00
+  8 | 2024-03  | stg   |          5 | 05_fixed_2024-03        | 2026-12-07 19:01:59.581103+00
+  9 | 2024-03  | ods   |        155 | 05_fixed_2024-03        | 2026-12-07 19:02:19.235245+00
+ 10 | 2024-02  | stg   |          5 | 06_scd2_kazan_2024-02   | 2026-12-07 19:02:29.630906+00
+ 11 | 2024-02  | ods   |          0 | 06_scd2_kazan_2024-02   | 2026-12-07 19:02:49.501447+00
+ 12 | 2024-02  | stg   |          5 | 07_update_2024-02       | 2026-12-07 19:02:59.394906+00
+ 13 | 2024-02  | ods   |          1 | 07_update_2024-02       | 2026-12-07 19:03:19.625252+00
+(13 rows)
+
+== SCD2: история городов
+       city       | latitude | longitude |         valid_from         |          valid_to          | is_current 
+------------------+----------+-----------+----------------------------+----------------------------+------------
+ Kazan            |    55.79 |     49.12 | 2026-12-07 18:59:26.324047 | 2026-12-07 19:02:33.4523   | f
+ Kazan            |    55.80 |     49.11 | 2026-12-07 19:02:33.4523   | 2026-12-07 19:03:02.114962 | f
+ Kazan            |    55.79 |     49.12 | 2026-12-07 19:03:02.114962 | 9999-12-31 00:00:00        | t
+ Moscow           |    55.75 |     37.62 | 2026-12-07 18:59:26.324047 | 9999-12-31 00:00:00        | t
+ Novosibirsk      |    55.03 |     82.92 | 2026-12-07 18:59:26.324047 | 9999-12-31 00:00:00        | t
+ Saint Petersburg |    59.94 |     30.31 | 2026-12-07 18:59:26.324047 | 9999-12-31 00:00:00        | t
+ Yekaterinburg    |    56.84 |     60.61 | 2026-12-07 18:59:26.324047 | 9999-12-31 00:00:00        | t
+(7 rows)
+

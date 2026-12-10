@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_weather_daily
+    description: Развёрнутые ответы API, одна строка = город x день
+    columns:
+      - name: city
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('cities')
+                field: city
+      - name: date
+        data_tests:
+          - not_null
+      - name: temp_max
+        data_tests:
+          - not_null
+      - name: temp_min
+        data_tests:
+          - not_null

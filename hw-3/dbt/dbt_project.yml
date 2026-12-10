@@ -1,0 +1,27 @@
+name: weather_dwh
+version: "1.0"
+profile: weather_dwh
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  weather_dwh:
+    staging:
+      +schema: stg
+      +materialized: view
+    ods:
+      +schema: ods
+    mart:
+      +schema: mart
+
+seeds:
+  weather_dwh:
+    +schema: stg
+    cities:
+      +column_types:
+        latitude: numeric(6,2)
+        longitude: numeric(6,2)

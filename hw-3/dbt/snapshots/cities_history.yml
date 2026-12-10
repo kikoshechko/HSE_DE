@@ -1,0 +1,11 @@
+snapshots:
+  - name: cities_history
+    relation: ref('cities')
+    description: История атрибутов городов (SCD2)
+    config:
+      schema: snapshots
+      unique_key: city
+      strategy: check
+      check_cols: [city_ru, latitude, longitude, timezone]
+      hard_deletes: invalidate
+      dbt_valid_to_current: "'9999-12-31'::timestamp"

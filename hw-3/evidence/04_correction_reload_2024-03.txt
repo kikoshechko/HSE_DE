@@ -1,0 +1,305 @@
+Запуск: 04_correction_reload_2024-03
+conf: {"batch_month":"2024-03"}
+run_id: 04_correction_reload_2024-03
+статус DAG run: success
+
+Статусы задач:
+extract_to_stg         success
+dbt_run_stg            success
+dbt_snapshot_cities    success
+get_batch_id           success
+dbt_seed               success
+dbt_test_stg           success
+dbt_build_dim_city     success
+dbt_run_ods            success
+dbt_test_ods           success
+log_ods                success
+dbt_run_mart           success
+dbt_test_mart          success
+log_mart               success
+
+----- лог задачи extract_to_stg
+11:46:30 ::group::Pre Execute
+11:46:30 Worker startup parse complete
+11:46:30 ::endgroup::
+11:46:30 Moscow 2024-03: получено 31 дней
+11:46:31 Saint Petersburg 2024-03: получено 31 дней
+11:46:31 Kazan 2024-03: получено 31 дней
+11:46:31 Novosibirsk 2024-03: получено 31 дней
+11:46:32 Yekaterinburg 2024-03: получено 31 дней
+11:46:32 В stg.weather_raw записано 5 строк за 2024-03
+11:46:32 Done. Returned value was: None
+11:46:32 ::group::Post Execute
+11:46:32 ::endgroup::
+----- лог задачи dbt_run_ods
+11:46:37 ::group::Pre Execute
+11:46:37 Worker startup parse complete
+11:46:37 ::endgroup::
+11:46:38 11:46:38  Running with dbt=1.12.8
+11:46:38 11:46:38  Registered adapter: postgres=1.11.0
+11:46:38 11:46:38  Unable to do partial parsing because config vars, config profile, or config target have changed
+11:46:39 11:46:39  Found 4 models, 26 data tests, 1 seed, 1 snapshot, 1 source, 481 macros
+11:46:39 11:46:39
+11:46:39 11:46:39  Concurrency: 2 threads (target='dev')
+11:46:39 11:46:39
+11:46:39 11:46:39  1 of 1 START sql incremental model ods.weather_daily ........................... [RUN]
+11:46:39 11:46:39  1 of 1 OK created sql incremental model ods.weather_daily ...................... [INSERT 0 1 in 0.06s]
+11:46:39 11:46:39
+11:46:39 11:46:39  Finished running 1 incremental model in 0 hours 0 minutes and 0.12 seconds (0.12s).
+11:46:39 11:46:39
+11:46:39 11:46:39  Completed successfully
+11:46:39 11:46:39
+11:46:39 11:46:39  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+11:46:40 ::group::Post Execute
+11:46:40 ::endgroup::
+----- лог задачи dbt_test_ods
+11:46:41 ::group::Pre Execute
+11:46:41 Worker startup parse complete
+11:46:41 ::endgroup::
+11:46:42 11:46:42  Running with dbt=1.12.8
+11:46:42 11:46:42  Registered adapter: postgres=1.11.0
+11:46:42 11:46:42  Unable to do partial parsing because config vars, config profile, or config target have changed
+11:46:43 11:46:43  Found 4 models, 26 data tests, 1 seed, 1 snapshot, 1 source, 481 macros
+11:46:43 11:46:43
+11:46:43 11:46:43  Concurrency: 2 threads (target='dev')
+11:46:43 11:46:43
+11:46:43 11:46:43  1 of 4 START test not_null_weather_daily_city .................................. [RUN]
+11:46:43 11:46:43  2 of 4 START test not_null_weather_daily_date .................................. [RUN]
+11:46:43 11:46:43  2 of 4 PASS not_null_weather_daily_date ........................................ [PASS in 0.02s]
+11:46:43 11:46:43  1 of 4 PASS not_null_weather_daily_city ........................................ [PASS in 0.03s]
+11:46:43 11:46:43  3 of 4 START test not_null_weather_daily_row_hash .............................. [RUN]
+11:46:43 11:46:43  4 of 4 START test ods_key_unique ............................................... [RUN]
+11:46:43 11:46:43  3 of 4 PASS not_null_weather_daily_row_hash .................................... [PASS in 0.01s]
+11:46:43 11:46:43  4 of 4 PASS ods_key_unique ..................................................... [PASS in 0.01s]
+11:46:43 11:46:43
+11:46:43 11:46:43  Finished running 4 data tests in 0 hours 0 minutes and 0.09 seconds (0.09s).
+11:46:43 11:46:43
+11:46:43 11:46:43  Completed successfully
+11:46:43 11:46:43
+11:46:43 11:46:43  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4
+11:46:44 ::group::Post Execute
+11:46:44 ::endgroup::
+----- лог задачи log_ods
+11:46:44 ::group::Pre Execute
+11:46:44 Worker startup parse complete
+11:46:44 ::endgroup::
+11:46:44 Running statement: 
+            SELECT count(*), count(*) FILTER (WHERE updated_at >= %s)
+            FROM ods.weather_daily WHERE batch_id = %s
+            , parameters: (datetime.datetime(2026, 12, 10, 11, 46, 29, 365306, tzinfo=datetime.timezone.utc), '2024-03')
+11:46:44 Rows affected: 1
+11:46:44 Running statement: INSERT INTO meta.load_log (batch_id, run_id, stage, rows_count) VALUES (%s, %s, 'ods', %s), parameters: ('2024-03', '04_correction_reload_2024-03', 1)
+11:46:44 Rows affected: 1
+11:46:44 ODS, пакет 2024-03: строк в пакете 155, вставлено/обновлено в этом запуске 1
+11:46:44 Done. Returned value was: None
+11:46:44 ::group::Post Execute
+11:46:44 ::endgroup::
+----- лог задачи dbt_run_mart
+11:46:44 ::group::Pre Execute
+11:46:44 Worker startup parse complete
+11:46:44 ::endgroup::
+11:46:45 11:46:45  Running with dbt=1.12.8
+11:46:45 11:46:45  Registered adapter: postgres=1.11.0
+11:46:45 11:46:45  Found 4 models, 26 data tests, 1 seed, 1 snapshot, 1 source, 481 macros
+11:46:45 11:46:45
+11:46:45 11:46:45  Concurrency: 2 threads (target='dev')
+11:46:45 11:46:45
+11:46:45 11:46:45  1 of 1 START sql incremental model mart.weather_city_month ..................... [RUN]
+11:46:45 11:46:45  1 of 1 OK created sql incremental model mart.weather_city_month ................ [INSERT 0 1 in 0.07s]
+11:46:45 11:46:45
+11:46:45 11:46:45  Finished running 1 incremental model in 0 hours 0 minutes and 0.12 seconds (0.12s).
+11:46:45 11:46:45
+11:46:45 11:46:45  Completed successfully
+11:46:45 11:46:45
+11:46:45 11:46:45  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+11:46:46 ::group::Post Execute
+11:46:46 ::endgroup::
+----- лог задачи dbt_test_mart
+11:46:47 ::group::Pre Execute
+11:46:47 Worker startup parse complete
+11:46:47 ::endgroup::
+11:46:48 11:46:48  Running with dbt=1.12.8
+11:46:48 11:46:48  Registered adapter: postgres=1.11.0
+11:46:48 11:46:48  Found 4 models, 26 data tests, 1 seed, 1 snapshot, 1 source, 481 macros
+11:46:48 11:46:48
+11:46:48 11:46:48  Concurrency: 2 threads (target='dev')
+11:46:48 11:46:48
+11:46:48 11:46:48  1 of 8 START test mart_key_unique .............................................. [RUN]
+11:46:48 11:46:48  2 of 8 START test mart_reconcile_with_ods ...................................... [RUN]
+11:46:48 11:46:48  1 of 8 PASS mart_key_unique .................................................... [PASS in 0.02s]
+11:46:48 11:46:48  3 of 8 START test mart_values_consistent ....................................... [RUN]
+11:46:48 11:46:48  2 of 8 PASS mart_reconcile_with_ods ............................................ [PASS in 0.02s]
+11:46:48 11:46:48  4 of 8 START test not_null_weather_city_month_city ............................. [RUN]
+11:46:48 11:46:48  4 of 8 PASS not_null_weather_city_month_city ................................... [PASS in 0.01s]
+11:46:48 11:46:48  5 of 8 START test not_null_weather_city_month_days_count ....................... [RUN]
+11:46:48 11:46:48  3 of 8 PASS mart_values_consistent ............................................. [PASS in 0.02s]
+11:46:48 11:46:48  6 of 8 START test not_null_weather_city_month_month ............................ [RUN]
+11:46:48 11:46:48  5 of 8 PASS not_null_weather_city_month_days_count ............................. [PASS in 0.01s]
+11:46:48 11:46:48  7 of 8 START test not_null_weather_city_month_precipitation_sum ................ [RUN]
+11:46:48 11:46:48  6 of 8 PASS not_null_weather_city_month_month .................................. [PASS in 0.01s]
+11:46:48 11:46:48  8 of 8 START test not_null_weather_city_month_temp_sum ......................... [RUN]
+11:46:48 11:46:48  8 of 8 PASS not_null_weather_city_month_temp_sum ............................... [PASS in 0.01s]
+11:46:48 11:46:48  7 of 8 PASS not_null_weather_city_month_precipitation_sum ...................... [PASS in 0.01s]
+11:46:48 11:46:48
+11:46:48 11:46:48  Finished running 8 data tests in 0 hours 0 minutes and 0.11 seconds (0.11s).
+11:46:48 11:46:48
+11:46:48 11:46:48  Completed successfully
+11:46:48 11:46:48
+11:46:48 11:46:48  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8
+11:46:49 ::group::Post Execute
+11:46:49 ::endgroup::
+----- лог задачи log_mart
+11:46:49 ::group::Pre Execute
+11:46:49 Worker startup parse complete
+11:46:49 ::endgroup::
+11:46:49 Running statement: SELECT count(*), count(*) FILTER (WHERE built_at >= %s) FROM mart.weather_city_month, parameters: (datetime.datetime(2026, 12, 10, 11, 46, 29, 365306, tzinfo=datetime.timezone.utc),)
+11:46:50 Rows affected: 1
+11:46:50 Running statement: INSERT INTO meta.load_log (batch_id, run_id, stage, rows_count) VALUES (%s, %s, 'mart', %s), parameters: ('2024-03', '04_correction_reload_2024-03', 1)
+11:46:50 Rows affected: 1
+11:46:50 Витрина: всего строк 60, пересчитано в этом запуске 1
+11:46:50 Done. Returned value was: None
+11:46:50 ::group::Post Execute
+11:46:50 ::endgroup::
+
+===== Состояние хранилища после запуска
+== STG: пакеты в stg.weather_raw
+ batch_id | cities | days_total 
+----------+--------+------------
+ 2024-01  |      5 |        155
+ 2024-02  |      5 |        145
+ 2024-03  |      5 |        155
+ 2024-04  |      5 |        150
+ 2024-05  |      5 |        155
+ 2024-06  |      5 |        150
+ 2024-07  |      5 |        155
+ 2024-08  |      5 |        155
+ 2024-09  |      5 |        150
+ 2024-10  |      5 |        155
+ 2024-11  |      5 |        150
+ 2024-12  |      5 |        155
+(12 rows)
+
+== ODS: строки по пакетам и уникальность ключа (city, date)
+ batch_id | rows | unique_keys 
+----------+------+-------------
+ 2024-01  |  155 |         155
+ 2024-02  |  145 |         145
+ 2024-03  |  155 |         155
+ 2024-04  |  150 |         150
+ 2024-05  |  155 |         155
+ 2024-06  |  150 |         150
+ 2024-07  |  155 |         155
+ 2024-08  |  155 |         155
+ 2024-09  |  150 |         150
+ 2024-10  |  155 |         155
+ 2024-11  |  150 |         150
+ 2024-12  |  155 |         155
+(12 rows)
+
+ ods_total | ods_unique_keys | duplicates 
+-----------+-----------------+------------
+      1830 |            1830 |          0
+(1 row)
+
+== ODS: пример строк
+ city  |    date    | temp_max | temp_min | precipitation | wind_speed_max | batch_id |        first_loaded_at        |          updated_at           
+-------+------------+----------+----------+---------------+----------------+----------+-------------------------------+-------------------------------
+ Kazan | 2024-01-01 |     -8.1 |    -27.4 |           1.9 |           30.4 | 2024-01  | 2026-12-10 11:40:45.348662+00 | 2026-12-10 11:40:45.348662+00
+ Kazan | 2024-01-02 |    -24.5 |    -30.3 |           0.0 |           21.2 | 2024-01  | 2026-12-10 11:40:45.348662+00 | 2026-12-10 11:40:45.348662+00
+ Kazan | 2024-01-03 |    -16.3 |    -24.5 |           2.7 |           28.9 | 2024-01  | 2026-12-10 11:40:45.348662+00 | 2026-12-10 11:40:45.348662+00
+ Kazan | 2024-01-04 |    -16.7 |    -19.3 |           1.6 |           22.9 | 2024-01  | 2026-12-10 11:40:45.348662+00 | 2026-12-10 11:40:45.348662+00
+ Kazan | 2024-01-05 |    -17.2 |    -20.7 |           0.0 |           12.6 | 2024-01  | 2026-12-10 11:40:45.348662+00 | 2026-12-10 11:40:45.348662+00
+(5 rows)
+
+== META: журнал загрузок
+ id | batch_id | stage | rows_count |            run_id            |           logged_at           
+----+----------+-------+------------+------------------------------+-------------------------------
+  1 | 2024-01  | stg   |          5 | 01_first_build_2024-01       | 2026-12-10 11:40:36.456579+00
+  2 | 2024-01  | ods   |        155 | 01_first_build_2024-01       | 2026-12-10 11:40:52.262789+00
+  3 | 2024-01  | mart  |          5 | 01_first_build_2024-01       | 2026-12-10 11:40:57.767935+00
+  4 | 2024-02  | stg   |          5 | load_2024-02                 | 2026-12-10 11:41:08.781009+00
+  5 | 2024-02  | ods   |        145 | load_2024-02                 | 2026-12-10 11:41:21.781151+00
+  6 | 2024-02  | mart  |          5 | load_2024-02                 | 2026-12-10 11:41:27.851799+00
+  7 | 2024-03  | stg   |          5 | load_2024-03                 | 2026-12-10 11:41:36.884014+00
+  8 | 2024-03  | ods   |        155 | load_2024-03                 | 2026-12-10 11:41:51.980714+00
+  9 | 2024-03  | mart  |          5 | load_2024-03                 | 2026-12-10 11:41:57.987476+00
+ 10 | 2024-04  | stg   |          5 | load_2024-04                 | 2026-12-10 11:42:06.445232+00
+ 11 | 2024-04  | ods   |        150 | load_2024-04                 | 2026-12-10 11:42:19.27094+00
+ 12 | 2024-04  | mart  |          5 | load_2024-04                 | 2026-12-10 11:42:25.156272+00
+ 13 | 2024-05  | stg   |          5 | load_2024-05                 | 2026-12-10 11:42:34.331176+00
+ 14 | 2024-05  | ods   |        155 | load_2024-05                 | 2026-12-10 11:42:46.269247+00
+ 15 | 2024-05  | mart  |          5 | load_2024-05                 | 2026-12-10 11:42:52.325658+00
+ 16 | 2024-06  | stg   |          5 | load_2024-06                 | 2026-12-10 11:42:59.663832+00
+ 17 | 2024-06  | ods   |        150 | load_2024-06                 | 2026-12-10 11:43:13.652907+00
+ 18 | 2024-06  | mart  |          5 | load_2024-06                 | 2026-12-10 11:43:19.897357+00
+ 19 | 2024-07  | stg   |          5 | load_2024-07                 | 2026-12-10 11:43:27.839117+00
+ 20 | 2024-07  | ods   |        155 | load_2024-07                 | 2026-12-10 11:43:40.671326+00
+ 21 | 2024-07  | mart  |          5 | load_2024-07                 | 2026-12-10 11:43:45.71635+00
+ 22 | 2024-08  | stg   |          5 | load_2024-08                 | 2026-12-10 11:43:51.425063+00
+ 23 | 2024-08  | ods   |        155 | load_2024-08                 | 2026-12-10 11:44:03.914334+00
+ 24 | 2024-08  | mart  |          5 | load_2024-08                 | 2026-12-10 11:44:09.970025+00
+ 25 | 2024-09  | stg   |          5 | load_2024-09                 | 2026-12-10 11:44:16.165003+00
+ 26 | 2024-09  | ods   |        150 | load_2024-09                 | 2026-12-10 11:44:28.031217+00
+ 27 | 2024-09  | mart  |          5 | load_2024-09                 | 2026-12-10 11:44:34.102601+00
+ 28 | 2024-10  | stg   |          5 | load_2024-10                 | 2026-12-10 11:44:39.945462+00
+ 29 | 2024-10  | ods   |        155 | load_2024-10                 | 2026-12-10 11:44:53.150248+00
+ 30 | 2024-10  | mart  |          5 | load_2024-10                 | 2026-12-10 11:44:59.218891+00
+ 31 | 2024-11  | stg   |          5 | load_2024-11                 | 2026-12-10 11:45:08.504123+00
+ 32 | 2024-11  | ods   |        150 | load_2024-11                 | 2026-12-10 11:45:21.224626+00
+ 33 | 2024-11  | mart  |          5 | load_2024-11                 | 2026-12-10 11:45:27.315643+00
+ 34 | 2024-12  | stg   |          5 | 02_incremental_2024-12       | 2026-12-10 11:45:37.056818+00
+ 35 | 2024-12  | ods   |        155 | 02_incremental_2024-12       | 2026-12-10 11:45:50.333333+00
+ 36 | 2024-12  | mart  |          5 | 02_incremental_2024-12       | 2026-12-10 11:45:56.43343+00
+ 37 | 2024-12  | stg   |          5 | 03_rerun_same_2024-12        | 2026-12-10 11:46:06.908948+00
+ 38 | 2024-12  | ods   |          0 | 03_rerun_same_2024-12        | 2026-12-10 11:46:19.538641+00
+ 39 | 2024-12  | mart  |          0 | 03_rerun_same_2024-12        | 2026-12-10 11:46:24.634257+00
+ 40 | 2024-03  | stg   |          5 | 04_correction_reload_2024-03 | 2026-12-10 11:46:32.314171+00
+ 41 | 2024-03  | ods   |          1 | 04_correction_reload_2024-03 | 2026-12-10 11:46:44.752189+00
+ 42 | 2024-03  | mart  |          1 | 04_correction_reload_2024-03 | 2026-12-10 11:46:50.081408+00
+(42 rows)
+
+== SCD2: история городов
+       city       | latitude | longitude |         valid_from         |      valid_to       | is_current 
+------------------+----------+-----------+----------------------------+---------------------+------------
+ Kazan            |    55.79 |     49.12 | 2026-12-10 11:40:37.465815 | 9999-12-31 00:00:00 | t
+ Moscow           |    55.75 |     37.62 | 2026-12-10 11:40:37.465815 | 9999-12-31 00:00:00 | t
+ Novosibirsk      |    55.03 |     82.92 | 2026-12-10 11:40:37.465815 | 9999-12-31 00:00:00 | t
+ Saint Petersburg |    59.94 |     30.31 | 2026-12-10 11:40:37.465815 | 9999-12-31 00:00:00 | t
+ Yekaterinburg    |    56.84 |     60.61 | 2026-12-10 11:40:37.465815 | 9999-12-31 00:00:00 | t
+(5 rows)
+
+== MART: размер витрины и уникальность ключа (city, month)
+ mart_rows | mart_unique_keys | first_month | last_month 
+-----------+------------------+-------------+------------
+        60 |               60 | 2024-01-01  | 2024-12-01
+(1 row)
+
+== MART: когда пересобиралась каждая строка (сколько строк в каждой сборке)
+        built_at        | rows | months  
+------------------------+------+---------
+ 2026-12-10 11:40:52+00 |    5 | 2024-01
+ 2026-12-10 11:41:22+00 |    5 | 2024-02
+ 2026-12-10 11:41:53+00 |    4 | 2024-03
+ 2026-12-10 11:42:20+00 |    5 | 2024-04
+ 2026-12-10 11:42:47+00 |    5 | 2024-05
+ 2026-12-10 11:43:14+00 |    5 | 2024-06
+ 2026-12-10 11:43:41+00 |    5 | 2024-07
+ 2026-12-10 11:44:04+00 |    5 | 2024-08
+ 2026-12-10 11:44:28+00 |    5 | 2024-09
+ 2026-12-10 11:44:54+00 |    5 | 2024-10
+ 2026-12-10 11:45:22+00 |    5 | 2024-11
+ 2026-12-10 11:45:51+00 |    5 | 2024-12
+ 2026-12-10 11:46:45+00 |    1 | 2024-03
+(13 rows)
+
+== MART: сверка с ODS (должно быть 0 расхождений)
+ mismatches 
+------------
+          0
+(1 row)
+
+  city  |   month    | precipitation_sum |           built_at            
+--------+------------+-------------------+-------------------------------
+ Moscow | 2024-03-01 |               8.8 | 2026-12-10 11:46:45.583743+00
+(1 row)
+

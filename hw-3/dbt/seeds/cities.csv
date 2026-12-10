@@ -1,0 +1,6 @@
+city,city_ru,latitude,longitude,timezone
+Moscow,Москва,55.75,37.62,Europe/Moscow
+Saint Petersburg,Санкт-Петербург,59.94,30.31,Europe/Moscow
+Kazan,Казань,55.79,49.12,Europe/Moscow
+Novosibirsk,Новосибирск,55.03,82.92,Asia/Novosibirsk
+Yekaterinburg,Екатеринбург,56.84,60.61,Asia/Yekaterinburg

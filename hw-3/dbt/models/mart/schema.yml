@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: weather_city_month
+    description: Витрина погоды, одна строка = город x месяц
+    columns:
+      - name: city
+        data_tests:
+          - not_null
+      - name: month
+        data_tests:
+          - not_null
+      - name: days_count
+        data_tests:
+          - not_null
+      - name: temp_sum
+        data_tests:
+          - not_null
+      - name: precipitation_sum
+        data_tests:
+          - not_null

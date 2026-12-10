@@ -1,0 +1,87 @@
+===== 1. График "Средняя температура по месяцам": ДО, на лету по ODS
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=0.761..1.070 rows=60 loops=1)
+   Group Key: ((date_trunc('month'::text, (d.date)::timestamp with time zone))::date), cities_history.city_ru
+   Buffers: shared hit=37
+   ->  Sort (actual time=0.749..0.793 rows=1830 loops=1)
+         Sort Key: ((date_trunc('month'::text, (d.date)::timestamp with time zone))::date), cities_history.city_ru
+         Sort Method: quicksort  Memory: 165kB
+         Buffers: shared hit=37
+         ->  Hash Join (actual time=0.029..0.468 rows=1830 loops=1)
+               Hash Cond: ((d.city)::text = cities_history.city)
+               Buffers: shared hit=31
+               ->  Seq Scan on weather_daily d (actual time=0.004..0.118 rows=1830 loops=1)
+                     Filter: ((temp_max IS NOT NULL) AND (temp_min IS NOT NULL))
+                     Buffers: shared hit=30
+               ->  Hash (actual time=0.007..0.008 rows=5 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on cities_history (actual time=0.004..0.004 rows=5 loops=1)
+                           Filter: (dbt_valid_to = '9999-12-31 00:00:00'::timestamp without time zone)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=105
+ Planning Time: 0.182 ms
+ Execution Time: 1.115 ms
+(23 rows)
+
+===== 1. График "Средняя температура по месяцам": ПОСЛЕ, из витрины
+                                   QUERY PLAN                                    
+---------------------------------------------------------------------------------
+ Sort (actual time=0.020..0.022 rows=60 loops=1)
+   Sort Key: month, city_ru
+   Sort Method: quicksort  Memory: 28kB
+   Buffers: shared hit=2
+   ->  Seq Scan on weather_city_month (actual time=0.003..0.007 rows=60 loops=1)
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=11
+ Planning Time: 0.021 ms
+ Execution Time: 0.025 ms
+(10 rows)
+
+===== 2. KPI "Средняя температура" с фильтром Город = Казань: ДО, на лету по ODS
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=0.322..0.324 rows=1 loops=1)
+   Buffers: shared hit=31
+   ->  Hash Join (actual time=0.062..0.260 rows=366 loops=1)
+         Hash Cond: ((d.city)::text = cities_history.city)
+         Buffers: shared hit=31
+         ->  Seq Scan on weather_daily d (actual time=0.019..0.121 rows=1830 loops=1)
+               Filter: ((temp_max IS NOT NULL) AND (temp_min IS NOT NULL))
+               Buffers: shared hit=30
+         ->  Hash (actual time=0.013..0.013 rows=1 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on cities_history (actual time=0.007..0.008 rows=1 loops=1)
+                     Filter: ((dbt_valid_to = '9999-12-31 00:00:00'::timestamp without time zone) AND (city_ru = 'Казань'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=1
+ Planning Time: 0.057 ms
+ Execution Time: 0.377 ms
+(17 rows)
+
+===== 2. KPI "Средняя температура" с фильтром Город = Казань: ПОСЛЕ, из витрины
+                                   QUERY PLAN                                    
+---------------------------------------------------------------------------------
+ Aggregate (actual time=0.007..0.007 rows=1 loops=1)
+   Buffers: shared hit=2
+   ->  Seq Scan on weather_city_month (actual time=0.001..0.004 rows=12 loops=1)
+         Filter: (city_ru = 'Казань'::text)
+         Rows Removed by Filter: 48
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=15
+ Planning Time: 0.020 ms
+ Execution Time: 0.012 ms
+(10 rows)
+
+===== Размеры таблиц
+       table_name        | rows |  size  
+-------------------------+------+--------
+ ods.weather_daily       | 1830 | 280 kB
+ mart.weather_city_month |   60 | 48 kB
+(2 rows)
+
